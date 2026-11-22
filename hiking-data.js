@@ -127,7 +127,7 @@ window.HIKING = {
             times: 5,
             photo: 'images/miagmo.png',
             alt: 'miagmo peak',
-            note: 'FUCK this hike'
+            note: 'Okay, some context. This mountain has a prominent limestone "block" that you have to scramble up in order to summit it. I`ve done it 5 times, doing the first 4 through the same route, each in different conditions. (sunny, inside a cloud, sunrise). One day, I thought I`d hike up it from the other face, as there is an Alltrails route that says it`s doable.\n\nAll was good until I reached the wall. It was much more vertical and taller from this side. That was fine, I could see on the map that the trail zigzagged to the peak. Suddenly my trail disappeared and turned into a via ferrata route (a mountain climbing route that requires gear).\n\nNow I am extremely stubborn. So of course I decided to free solo it. I climbed around 15(?) metres before I turned back because one of the holds seemed too risky. I found a random unmarked crack in the wall that seemed safer, and slowly ascended through bushes n shit until I reached level ground near the peak. Then I wrapped around until I reconnected with the original route that I`d always go on. Maaaaan I was so dumb. (still one of my favourite peaks tho)'
         },
         {
             name: 'Penon de Ifach',
@@ -179,7 +179,7 @@ window.HIKING = {
             x: 1090, y: 770,
             photo: 'images/veleta.png',
             alt: 'veleta peak',
-            note: 'One might read the stats and think "How tf is this hike easy?". So why is it easy? Idk man. Having just woken up from sleeping in my car, it must have given me some sort of power boost. The incline was gradual, not very noticeable. It was done during early November, so temperatures were around 0°C and it was pretty windy. Looking back at it now, I still don`t understand how we blitzed this hike. Like I am not known for being very aethletic lol. Overall, very pretty and I recommmend it!'
+            note: 'One might read the stats and think "How tf is this hike easy?". So why is it easy? Idk man. Having just woken up from sleeping in my car, it must have given me some sort of power boost.\n\nThe incline was gradual, not very noticeable. It was done during early November, so temperatures were around 0°C and it was pretty windy. Looking back at it now, I still don`t understand how we blitzed this hike. Like I am not known for being very aethletic lol. Overall, very pretty and I recommmend it!'
         }
     ],
 
