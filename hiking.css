@@ -369,6 +369,8 @@ html::before {
 .hike-diff { color: var(--c); }
 .hike-entry-note { margin: 10px 0; line-height: 1.5; max-width: 70ch; }
 .hike-empty { opacity: 0.8; }
+.hike-entry-note p { margin: 0; }
+.hike-entry-note p + p { margin-top: 1em; }
 
 .hike-entry-body {
     display: flex;

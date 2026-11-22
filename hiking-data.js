@@ -140,7 +140,7 @@ window.HIKING = {
             note: 'still in progress bla bla bla'
         },
         {
-            name: 'Šeki`s Trail',
+            name: 'Šeki`s Trail (Šekijeva staza)',
             km: 8.2, hours: 5, elevation: 1105,
             difficulty: 'hard',
             rating: 8,
@@ -167,7 +167,8 @@ window.HIKING = {
             rating: 9,
             photo: 'images/linksmainbg.png',
             alt: 'valbona valley',
-            note: 'still in progress bla bla bla'
+            note: 'The first hike of the Albania trip. All my work led up to this, to be able to keep up with my friends. Guess what, I kept up teehee.\n\nThis was the most commercialised trail I`ve ever been on, there was a shop/bar every kilometre. Make sense, considering this is the most popular route in Albania. The hike itself was BEAUTIFUL. The feeling of reaching the pass and looking over into Valbona valley is something I can`t put into words. The way the grass and trees contrast the massive limestone mountains... aah so picturesque.'
+            
         },
         {
             name: 'Pico Del Veleta',

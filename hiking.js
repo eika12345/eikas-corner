@@ -219,6 +219,12 @@
     document.addEventListener('scroll', placeFloat, true);
 
     /* ---------- trail log ---------- */
+    function noteHtml(note) {
+    return String(note).split(/\n\s*\n/).map(function (p) {
+        return '<p>' + esc(p.trim()) + '</p>';
+    }).join('');
+    }
+
    function renderLog() {
     var list = visible().slice();
     list.sort(function (a, b) { return newestFirst ? b.n - a.n : a.n - b.n; });
@@ -241,7 +247,7 @@
             '</p>' +
 
             '<div class="hike-entry-body">' +
-                '<p class="hike-entry-note">' + esc(h.note) + '</p>' +
+                '<div class="hike-entry-note">' + noteHtml(h.note) + '</div>' +
                 (h.photo
                     ? '<div class="hike-entry-photo"><img src="' + esc(h.photo) + '" alt="' + esc(h.alt || h.name) + '" loading="lazy"></div>'
                     : '') +
