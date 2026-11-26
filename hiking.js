@@ -14,7 +14,6 @@
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var hikes = D.hikes.slice()
-        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; })
         .map(function (h, i) { return Object.assign({}, h, { n: i + 1, id: 'hike-' + (i + 1) }); });
 
     var active = { easy: true, medium: true, hard: true };

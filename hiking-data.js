@@ -62,7 +62,7 @@ window.HIKING = {
             km: 5.1, hours: 1.3, elevation: 419,
             difficulty: 'easy',
             rating: 7,
-            x: 860, y: 1030,
+            x: 950, y: 1020,
             photo: 'images/soria.png',
             alt: 'view from the peak',
             note: 'still in progress bla bla bla'
@@ -83,7 +83,7 @@ window.HIKING = {
             km: 9.7, hours: 2.4, elevation: 568,
             difficulty: 'medium',
             rating: 6,
-            x: 770, y: 790,
+            x: 710, y: 650,
             photo: 'images/capilla.png',
             alt: 'long ridge view from the top',
             note: 'still in progress bla bla bla'
@@ -172,7 +172,6 @@ window.HIKING = {
         },
         {
             name: 'Pico Del Veleta',
-            date: '2026-05-16',
             km: 14, hours: 3.5, elevation: 900,
             difficulty: 'easy',
             rating: 9,
