@@ -32,7 +32,7 @@
 
     function renderStats() {
     var km = 0, hrs = 0, count = 0, longest = null;
-    hikes.forEach(function (h) {
+    hikes.concat(D.unlisted || []).forEach(function (h) {
         var t = h.times || 1;
         km += h.km * t;
         hrs += h.hours * t;
@@ -49,7 +49,7 @@
         return '<div class="hike-stat"><span class="hike-stat-num">' + esc(c[1]) +
                '</span><span class="hike-stat-label">' + esc(c[0]) + '</span></div>';
     }).join('');
-    }
+}
 
     function renderFilters() {
         $('hike-filters').innerHTML = Object.keys(DIFF).map(function (k) {

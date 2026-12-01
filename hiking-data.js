@@ -26,28 +26,6 @@ window.HIKING = {
             note: 'still in progress bla bla bla'
         },
         {
-            name: 'Alt de Sant Pascual',
-            km: 3, hours: 1, elevation: 210,
-            difficulty: 'easy',
-            rating: 8,
-            x: 350, y: 280,
-            times: 7,
-            photo: 'images/pascual.png',
-            alt: 'view of the wall',
-            note: 'still in progress bla bla bla'
-        },
-        {
-            name: 'Montagud',
-            km: 3, hours: 1, elevation: 200,
-            difficulty: 'easy',
-            rating: 9,
-            x: 300, y: 330,
-            times: 3,
-            photo: 'images/montagud.png',
-            alt: 'view from the peak',
-            note: 'still in progress bla bla bla'
-        },
-        {
             name: 'Silla del Cid',
             km: 6.9, hours: 2, elevation: 508,
             difficulty: 'medium',
@@ -55,16 +33,6 @@ window.HIKING = {
             x: 860, y: 1030,
             photo: 'images/cid.png',
             alt: 'view of the slab',
-            note: 'still in progress bla bla bla'
-        },
-        {
-            name: 'Puntal de Sòria',
-            km: 5.1, hours: 1.3, elevation: 419,
-            difficulty: 'easy',
-            rating: 7,
-            x: 950, y: 1020,
-            photo: 'images/soria.png',
-            alt: 'view from the peak',
             note: 'still in progress bla bla bla'
         },
         {
@@ -96,16 +64,6 @@ window.HIKING = {
             x: 430, y: 700,
             photo: 'images/lavella.png',
             alt: 'la vella rocky slides',
-            note: 'still in progress bla bla bla'
-        },
-        {
-            name: 'Pico de San Cayetano',
-            km: 7.5, hours: 1.4, elevation: 379,
-            difficulty: 'easy',
-            rating: 6,
-            x: 360, y: 640,
-            photo: 'images/cayetano.png',
-            alt: 'cayetano smaller mountains in the distance',
             note: 'still in progress bla bla bla'
         },
         {
@@ -180,6 +138,15 @@ window.HIKING = {
             alt: 'veleta peak',
             note: 'One might read the stats and think "How tf is this hike easy?". So why is it easy? Idk man. Having just woken up from sleeping in my car, it must have given me some sort of power boost.\n\nThe incline was gradual, not very noticeable. It was done during early November, so temperatures were around 0°C and it was pretty windy. Looking back at it now, I still don`t understand how we blitzed this hike. Like I am not known for being very aethletic lol. Overall, very pretty and I recommmend it!'
         }
+    ],
+
+    unlisted: [
+    { km: 10.4, hours: 3 }, 
+    { km: 5, hours: 1.5 },
+    { km: 7.5, hours: 1.4},
+    { km: 5.1, hours: 1.3},
+    { km: 3, hours: 1, times: 4},
+    { km: 3, hours: 1, times: 7}
     ],
 
     bucket: [
