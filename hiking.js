@@ -311,6 +311,77 @@
         if (s) showOnMap(s.getAttribute('data-show'));
     });
 
+    /* ---------- pixel ridge ---------- */
+function drawRidge() {
+    var c = $('hk-ridge');
+    if (!c) return;
+
+    var P = 4;                       // pixel size in CSS px (try 3, 4, 6)
+    var DEPTH = 12;                  // how many pixel rows the dither fades over
+    var w = Math.max(1, Math.ceil(c.clientWidth / P));
+    var h = Math.max(1, Math.ceil(c.clientHeight / P));
+    c.width = w;
+    c.height = h;
+
+    var ctx = c.getContext('2d');
+    var cs = getComputedStyle(document.querySelector('.hiking-page'));
+    var accent  = cs.getPropertyValue('--accent').trim()  || '#83ac1e';
+    var accent2 = cs.getPropertyValue('--accent2').trim() || '#5d7918';
+    var ground  = cs.getPropertyValue('--ground').trim()  || 'rgba(20,20,19,0.9)';
+
+    // same points as the old SVG (viewBox 1000 x 90)
+    var pts = [[0,58],[70,40],[120,52],[200,16],[270,46],[330,34],[410,62],
+               [490,24],[560,44],[650,6],[710,36],[790,22],[860,54],[930,30],[1000,44]];
+
+    function ridgeY(vx) {
+        for (var i = 1; i < pts.length; i++) {
+            if (vx <= pts[i][0]) {
+                var a = pts[i - 1], b = pts[i];
+                var t = (vx - a[0]) / (b[0] - a[0]);
+                return a[1] + (b[1] - a[1]) * t;
+            }
+        }
+        return pts[pts.length - 1][1];
+    }
+
+    var bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+
+    ctx.clearRect(0, 0, w, h);
+    
+    var prev = null;
+    for (var x = 0; x < w; x++) {
+        var top = Math.round(ridgeY((x + 0.5) / w * 1000) / 90 * (h - 1));
+
+        // dark ground only BELOW the ridge
+        ctx.fillStyle = ground;
+        ctx.fillRect(x, top, 1, h - top);
+
+        // dithered fade under the line
+        for (var y = top + 1; y < Math.min(h, top + 1 + DEPTH); y++) {
+            var d = y - top - 1;
+            var strength = 1 - d / DEPTH;
+            if (strength > bayer[y % 4][x % 4] / 16) {
+                ctx.fillStyle = accent2;
+                ctx.fillRect(x, y, 1, 1);
+            }
+        }
+
+        // the line itself (fill vertical gaps on steep slopes so it stays connected)
+        var from = prev === null ? top : Math.min(top, prev);
+        var to   = prev === null ? top : Math.max(top, prev);
+        ctx.fillStyle = accent;
+        ctx.fillRect(x, from, 1, to - from + 1);
+        prev = top;
+        }   
+    }
+
+    drawRidge();
+    var ridgeTimer;
+    window.addEventListener('resize', function () {
+        clearTimeout(ridgeTimer);
+        ridgeTimer = setTimeout(drawRidge, 100);
+    });
+
     renderStats();
     renderFilters();
     initMap();

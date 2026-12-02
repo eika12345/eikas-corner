@@ -85,13 +85,8 @@ html::before {
     width: 100%;
     height: clamp(56px, 9vw, 170px);
     margin-bottom: -1px;
-}
-.hk-ridge-fill { fill: var(--ground); }
-.hk-ridge-line {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 3;
-    stroke-linejoin: round;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges; /* Firefox fallback */
 }
 
 .hk-ground {
