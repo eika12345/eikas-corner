@@ -50,14 +50,97 @@
     if (!logo || !sidebars.length) return;
 
     function update() {
-        var top = desktop.matches
-            ? Math.max(0, logo.getBoundingClientRect().bottom + 1) + 'px'
-            : '';
-        sidebars.forEach(function (s) { s.style.top = top; });
+        var footer = document.querySelector('.footer') || document.querySelector('site-footer');
+        var top = '', bottom = '';
+        if (desktop.matches) {
+            top = Math.max(0, logo.getBoundingClientRect().bottom + 1) + 'px';
+            if (footer) {
+                bottom = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) + 'px';
+            }
+        }
+        sidebars.forEach(function (s) {
+            s.style.top = top;
+            s.style.bottom = bottom;
+        });
     }
 
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     window.addEventListener('load', update);
+})();
+// christmas lights
+(function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var colours = [
+        '255, 70, 70',   // red
+        '70, 220, 120',  // green
+        '255, 215, 70',  // yellow
+        '80, 160, 255'   // blue
+    ];
+    var minDelay = 2000;   // ms
+    var maxDelay = 5000;   // ms
+
+    var els = document.querySelectorAll('.vertical-separator');
+    if (!els.length) return;
+
+    function shuffle(a) {
+        a = a.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+
+    var lines = Array.prototype.map.call(els, function (el) {
+        return { el: el, bulbs: shuffle(colours) };x
+    });
+
+    function paint(line, slot) {
+        line.el.style.setProperty('--bulb-c' + (slot + 1), line.bulbs[slot]);
+    }
+
+    function countAll(colour) {
+        var n = 0;
+        lines.forEach(function (l) {
+            l.bulbs.forEach(function (c) { if (c === colour) n++; });
+        });
+        return n;
+    }
+
+    function pick(line, slot) {
+        var current = line.bulbs[slot];
+        var prev = line.bulbs[(slot + 3) % 4];
+        var next = line.bulbs[(slot + 1) % 4];
+
+        var options = colours.filter(function (c) {
+            return c !== current && c !== prev && c !== next;
+        });
+        if (!options.length) {
+            options = colours.filter(function (c) { return c !== current; });
+        }
+
+        var least = Math.min.apply(null, options.map(countAll));
+        options = options.filter(function (c) { return countAll(c) === least; });
+        return options[Math.floor(Math.random() * options.length)];
+    }
+
+    function cycle(line, slot) {
+        line.bulbs[slot] = pick(line, slot);
+        paint(line, slot);
+        setTimeout(function () { cycle(line, slot); },
+            minDelay + Math.random() * (maxDelay - minDelay));
+    }
+
+    lines.forEach(function (line) {
+        for (var slot = 0; slot < 4; slot++) {
+            paint(line, slot);
+            (function (slot) {
+                setTimeout(function () { cycle(line, slot); },
+                    Math.random() * maxDelay);
+            })(slot);
+        }
+    });
 })();
