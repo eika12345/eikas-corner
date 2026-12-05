@@ -100,6 +100,13 @@
                 </div>
             </div>
 
+            <div class="button-share">
+                <p class="button-share-label">My first button...</p>
+                <a href="https://eikascorner.neocities.org/"><img class="button-share-img" src="images/eikascornerbutton.png" width="88" height="31" alt="Eikas Corner"></a>
+                <textarea id="button-code" class="button-share-code" readonly rows="3" aria-label="HTML code for the Eikas Corner button">&lt;a href="https://eikascorner.neocities.org/" target="_blank"&gt;&lt;img src="https://eikascorner.neocities.org/images/eikascornerbutton.png" width="88" height="31" alt="Eikas Corner"&gt;&lt;/a&gt;</textarea>
+                <button type="button" id="button-copy" class="link-credit">Copy</button>
+            </div>
+
             <div class="credit-section">
                 <div class="about-box">
                     <h3 class="about-heading">You're in my spot</h3>
@@ -211,6 +218,28 @@
         t = setTimeout(build, 150);
     });
 })();
+
+    (function () {
+        var btn = document.getElementById('button-copy');
+        var box = document.getElementById('button-code');
+        if (!btn || !box) return;
+
+        box.addEventListener('focus', function () { box.select(); });
+
+        btn.addEventListener('click', function () {
+            var done = function () {
+                btn.textContent = 'Copied!';
+                setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(box.value).then(done);
+            } else {
+                box.select();
+                document.execCommand('copy');
+                done();
+            }
+        });
+    })();
 </script>
 
 

@@ -1739,6 +1739,63 @@ body {
     .marquee-track { animation: none; }
 }
 
+/* ------------------- 88x31 button share (under marquee) ------------------- */
+.button-share {
+    font-family: w98regular;
+     --share-img: url('images/eikascornerbuttonbg.jpg');
+    --share-tint: rgba(20, 20, 19, 0.7);
+    background-image:
+        linear-gradient(var(--share-tint), var(--share-tint)),
+        var(--share-img),
+        linear-gradient(rgba(20, 20, 19, 0.9), rgba(20, 20, 19, 0.9));
+    background-clip: padding-box, padding-box, border-box;
+    background-size: auto, cover, auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-top: 1px dashed rgba(245, 243, 240, 0.5);
+    padding: 22px 8% 24px;
+    text-align: center;
+    color: #F5F3F0;
+}
+
+.button-share-label {
+    margin: 0 0 10px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.button-share-img {
+    display: block;
+    margin: 0 auto 14px;
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+}
+
+.button-share-code {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto 12px;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px dashed rgba(245, 243, 240, 0.5);
+    color: #F5F3F0;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: none;
+}
+
+.button-share .link-credit {
+    font-family: w98regular;
+    font-size: 14px;
+    padding: 8px 22px 6px;
+}
+
+
 
 
 /*=========================================================BACKGROUNDS==========================================================*/
