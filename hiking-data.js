@@ -50,11 +50,11 @@ window.HIKING = {
             name: 'Pista Sierra de Salinas',
             km: 9.7, hours: 2.4, elevation: 568,
             difficulty: 'medium',
-            rating: 6,
+            rating: 3,
             x: 710, y: 650,
             photo: 'images/capilla.png',
             alt: 'long ridge view from the top',
-            note: 'still in progress bla bla bla'
+            note: 'I done this in August. It was 38°C. I`ve done hikes in extreme heat before, so I thought I`ll be fine by bringing 2L of water. I come to find out that the trail didn`t have a single spot of shade ANYWHERE.\n\nNow I`m sweating my balls off trying to conserve my water. I don`t know if it was the heat or my body, but it was so extremely hard to hike, I was constantly tired and had to pause for breaks. I do not recommend this lol.\n\nThere was a cool ranger tower I passed, and there were 2 guys looking out at me as I passed it. A random boy hiking in this heat, shirtless and covered in sweat, with his t-shirt wrapped around his head. I bet they were jealous of me'
         },
         {
             name: 'Collado el Campanar',
@@ -80,7 +80,7 @@ window.HIKING = {
             name: 'Sierra del Maigmó',
             km: 6.5, hours: 2.2, elevation: 650,
             difficulty: 'hard',
-            rating: 3,
+            rating: 8,
             x: 300, y: 550,
             times: 5,
             photo: 'images/miagmo.png',
@@ -115,7 +115,7 @@ window.HIKING = {
             x: 1600, y: 780,
             photo: 'images/harapit.png',
             alt: 'Harapit peak',
-            note: 'still in progress bla bla bla'
+            note: 'My first overnight hike. The trail was gruelling. Slippery rocks everywhere. We done this hike over 2 days, as halfway up was a nice camping area with a glacial lake. We get to the lake aaaaand it was barely a pond, green and nasty af :(.\n\nThere were these 2 cool dogs that followed us for a few hours. When we decided to have lunch the dogs wouldn`t get away from us, you practically had to throw them off you lol. Oh wait did I mention I forgot to bring the salami for our sandwiches?\n\nOH and did I mention how we didn`t bring nearly enough food and were practically starving the second day? On the way back, I must have blacked out because I followed by friend`s footsteps for the next 3 hours and suddenly gained awareness when I sat down in a shop. Crazy life hack, I fast fowarded time.\n\nIn the photo we are standing in Albania, but the other end of that valley is Montonegro :D Pretty cool'
         },
         {
             name: 'Theth - Valbona Pass',
