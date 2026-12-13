@@ -1965,9 +1965,9 @@ body {
 
     --note-img:     url('images/snowsection.jpg');
     --note-tint:    0.65;
-    --note-size:    auto;       /* cover for a photo */
+    --note-size:    auto;
     --note-pos:     top left;
-    --note-repeat:  repeat;     /* no-repeat for a photo */
+    --note-repeat:  repeat;
 }
 .links-page {
     --logo-img:    url('images/bayerlight.png');
