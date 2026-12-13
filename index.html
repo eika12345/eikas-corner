@@ -187,6 +187,86 @@
         }, 400);
     });
 })();
+
+// subtle pixel snowfall, only on snowbg.png
+(function () {
+    // ---- settings ----
+    var DENSITY = 9000;      // one flake per this many px² (higher = less snow)
+    var OPACITY = 0.55;      // overall strength, 0 to 1
+    var SPEED = 1;           // 0.5 = slower, 2 = faster
+
+    // skip for people who have asked their system for less motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText =
+        'position:fixed;top:0;left:0;width:100%;height:100%;' +
+        'pointer-events:none;z-index:9999;';  // clicks pass straight through
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext('2d');
+    var flakes = [];
+    var width, height, last;
+
+    function makeFlake(y) {
+        var depth = Math.random();  // 0 = far away, 1 = close
+        return {
+            x: Math.random() * width,
+            y: y,
+            size: depth < 0.6 ? 1 : depth < 0.9 ? 2 : 3,
+            fall: 15 + depth * 35,            // px per second
+            sway: 4 + Math.random() * 12,     // px per second
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.4 + depth * 0.6
+        };
+    }
+
+    function resize() {
+        var ratio = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * ratio;
+        canvas.height = height * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        flakes = [];
+        var count = Math.round(width * height / DENSITY);
+        for (var i = 0; i < count; i++) flakes.push(makeFlake(Math.random() * height));
+    }
+
+    function draw(now) {
+        // cap the time step so flakes don't jump after switching tabs
+        var dt = Math.min((now - (last || now)) / 1000, 0.05) * SPEED;
+        last = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        var bg = document.body.style.getPropertyValue('--splash-bg');
+        if (bg.indexOf('snowbg.png') !== -1) {  // only on the snowy background
+            ctx.fillStyle = '#F5F3F0';
+            for (var i = 0; i < flakes.length; i++) {
+                var f = flakes[i];
+                f.phase += dt;
+                f.y += f.fall * dt;
+                f.x += Math.sin(f.phase) * f.sway * dt;
+
+                if (f.y > height) flakes[i] = f = makeFlake(-f.size);
+                if (f.x > width) f.x = 0;
+                if (f.x < 0) f.x = width;
+
+                ctx.globalAlpha = f.alpha * OPACITY;
+                ctx.fillRect(Math.round(f.x), Math.round(f.y), f.size, f.size);
+            }
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+})();
 </script>
 
 
