@@ -26,6 +26,7 @@
             left: 8px;
             z-index: 10;
             max-width: calc(100vw - 260px);
+            opacity: 50%;
         }
 
         .corner-text {
@@ -59,7 +60,7 @@
         </div>
 
         <div class="corner-text-wrap">
-            <p class="corner-text" style="opacity: 0.7;">This site needs Javascript!!</p>
+            <p class="corner-text">This site needs Javascript!!</p>
             <p class="corner-text">(CTRL + SHIFT + R) if it's not your first time here!</p>
         </div>
 
@@ -81,8 +82,8 @@
         if (!textEl) return;
  
         var lines = [
-            "You clicked on the link?",
-            "And now you're here?",
+            "It's cold...",
+            "Are you lost?",
             "I guess I have no choice but to let you in..."
         ];
  
@@ -92,7 +93,7 @@
         var lineIndex = 0;
         var charIndex = 0;
  
-        var startDelay = 1500; // ms to wait before typing begins   
+        var startDelay = 1200; // ms to wait before typing begins   
 
         function typeLine() {
             var current = lines[lineIndex];
@@ -132,6 +133,7 @@
 
     (function () {
     var backgrounds = [
+        "images/snowbg.png",
         "images/dreamcorebg.png",
         "images/stuffsbg.png",
         "images/hikingbg.png",

@@ -1626,7 +1626,7 @@ body {
     font-size: 16px;
     text-align: left;
     color: var(--zone-accent);
-    background-color: var(--zone-box-bg);
+    babuttoncpockground-color: var(--zone-box-bg);
     border: 2px solid var(--zone-accent);
     padding: 10px;
     opacity: 0.9;
