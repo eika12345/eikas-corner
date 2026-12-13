@@ -21,8 +21,8 @@
     song.className = 'song-box';
     song.innerHTML = `
         <p class="song-label">My favourite song rn 🎵</p>
-        <p class="song-title">Black</p>
-        <p class="song-artist">Sevendust</p>
+        <p class="song-title">Wilma's Rainbow</p>
+        <p class="song-artist">Helmet</p>
         <a href="songlog.html" class="song-log">!!music corner!!</a>
     `;
 
